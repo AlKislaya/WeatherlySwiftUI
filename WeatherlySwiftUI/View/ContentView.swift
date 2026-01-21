@@ -9,28 +9,11 @@ import SwiftUI
 
 struct ContentView: View {
     var body: some View {
-        @Environment(\.colorScheme) var colorScheme
-        
         ZStack {
-            LinearGradient(colors: [.blue, Color("LightBlueColor")],
-                           startPoint: .topLeading,
-                           endPoint: .bottomTrailing)
-                .ignoresSafeArea()
+            BackgroundView(topColor: .blue, bottomColor: Color("LightBlueColor"))
             VStack {
-                Text("Minsk")
-                    .font(.system(size: 32, weight: .medium, design: .default))
-                    .foregroundStyle(.white)
-                    .padding()
-                VStack(spacing: 10) {
-                    Image(systemName: "cloud.sun.fill")
-                        .renderingMode(.original)
-                        .resizable()
-                        .aspectRatio(contentMode: .fit)
-                        .frame(width: 180, height: 180)
-                    Text("23°")
-                        .font(.system(size: 70, weight: .medium))
-                        .foregroundStyle(.white)
-                }
+                CityTextView(cityName: "Minsk")
+                ActualWeatherView(imageName: "cloud.sun.fill", temperature: 24)
                 Spacer()
                 HStack(spacing: 20) {
                     DayView(dayOfTheWeek: "SAT", imageName: "cloud.sun.fill", temperature: 24)
@@ -43,12 +26,7 @@ struct ContentView: View {
                 Button {
                     print("Tapped")
                 } label: {
-                    Text("Switch to \(colorScheme == .dark ? "Light" : "Dark") Mode")
-                        .font(.system(size: 18, weight: .medium, design: .default))
-                        .foregroundStyle(.black)
-                        .frame(width: 240, height: 60)
-                        .background(Color.white)
-                        .clipShape(.buttonBorder)
+                    ColorScemeSwitcher()
                 }
                 Spacer()
             }
@@ -78,6 +56,49 @@ struct DayView: View {
         }
     }
 }
+
+struct BackgroundView: View {
+    var topColor: Color
+    var bottomColor: Color
+    
+    var body: some View {
+        LinearGradient(colors: [topColor, bottomColor],
+                       startPoint: .topLeading,
+                       endPoint: .bottomTrailing)
+            .ignoresSafeArea()
+    }
+}
+
+struct CityTextView: View {
+    var cityName: String
+    
+    var body: some View {
+        Text(cityName)
+            .font(.system(size: 32, weight: .medium, design: .default))
+            .foregroundStyle(.white)
+            .padding()
+    }
+}
+
+struct ActualWeatherView: View {
+    var imageName: String
+    var temperature: Int
+    
+    var body: some View {
+        VStack(spacing: 10) {
+            Image(systemName: imageName)
+                .renderingMode(.original)
+                .resizable()
+                .aspectRatio(contentMode: .fit)
+                .frame(width: 180, height: 180)
+            Text("\(temperature)°")
+                .font(.system(size: 70, weight: .medium))
+                .foregroundStyle(.white)
+        }
+    }
+}
+
+
 
 #Preview {
     ContentView()
