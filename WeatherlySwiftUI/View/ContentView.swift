@@ -54,8 +54,9 @@ struct DayView: View {
                 .font(.system(size: 23, weight: .medium))
                 .foregroundStyle(.white)
             Image(systemName: imageName)
-                .renderingMode(.original)
+                .symbolRenderingMode(.palette)
                 .resizable()
+                .foregroundStyle(.white, .yellow, .lightBlue)
                 .aspectRatio(contentMode: .fit)
                 .frame(width: 50, height: 50, alignment: .top)
             Text("\(temperature)°")
@@ -69,12 +70,16 @@ struct BackgroundView: View {
     var isNight: Bool
     
     var body: some View {
-        let topColor = isNight ? Color("DarkBlueColor") : .blue
+        let color = isNight ? Color.black : Color.blue
         
-        LinearGradient(colors: [topColor, Color("LightBlueColor")],
-                       startPoint: .topLeading,
-                       endPoint: .bottomTrailing)
+        ContainerRelativeShape()
+            .fill(color.gradient)
             .ignoresSafeArea()
+        
+//        LinearGradient(colors: [topColor, Color("LightBlueColor")],
+//                       startPoint: .topLeading,
+//                       endPoint: .bottomTrailing)
+//            .ignoresSafeArea()
     }
 }
 
