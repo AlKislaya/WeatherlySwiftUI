@@ -13,7 +13,7 @@ struct ContentView: View {
     
     var body: some View {
         ZStack {
-            BackgroundView(isNight: $isNight)
+            BackgroundView(isNight: isNight)
             VStack {
                 CityTextView(cityName: "Minsk")
                 ActualWeatherView(imageName: isNight ? "moon.stars.fill" : "cloud.sun.fill", temperature: 24)
@@ -66,7 +66,7 @@ struct DayView: View {
 }
 
 struct BackgroundView: View {
-    @Binding var isNight: Bool
+    var isNight: Bool
     
     var body: some View {
         let topColor = isNight ? Color("DarkBlueColor") : .blue
