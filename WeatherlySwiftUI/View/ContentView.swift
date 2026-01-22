@@ -7,13 +7,16 @@
 
 import SwiftUI
 
+
 struct ContentView: View {
+    @State private var isNight = false
+    
     var body: some View {
         ZStack {
-            BackgroundView(topColor: .blue, bottomColor: Color("LightBlueColor"))
+            BackgroundView(isNight: $isNight)
             VStack {
                 CityTextView(cityName: "Minsk")
-                ActualWeatherView(imageName: "cloud.sun.fill", temperature: 24)
+                ActualWeatherView(imageName: isNight ? "moon.stars.fill" : "cloud.sun.fill", temperature: 24)
                 Spacer()
                 HStack(spacing: 20) {
                     DayView(dayOfTheWeek: "SAT", imageName: "cloud.sun.fill", temperature: 24)
@@ -24,9 +27,14 @@ struct ContentView: View {
                 }
                 Spacer()
                 Button {
-                    print("Tapped")
+                    isNight.toggle()
                 } label: {
-                    ColorScemeSwitcher()
+                    Text("Switch to \(isNight ? "Light" : "Dark") Mode")
+                        .font(.system(size: 18, weight: .medium, design: .default))
+                        .foregroundStyle(.black)
+                        .frame(width: 240, height: 60)
+                        .background(Color.white)
+                        .clipShape(.buttonBorder)
                 }
                 Spacer()
             }
@@ -58,11 +66,12 @@ struct DayView: View {
 }
 
 struct BackgroundView: View {
-    var topColor: Color
-    var bottomColor: Color
+    @Binding var isNight: Bool
     
     var body: some View {
-        LinearGradient(colors: [topColor, bottomColor],
+        let topColor = isNight ? Color("DarkBlueColor") : .blue
+        
+        LinearGradient(colors: [topColor, Color("LightBlueColor")],
                        startPoint: .topLeading,
                        endPoint: .bottomTrailing)
             .ignoresSafeArea()
@@ -97,8 +106,6 @@ struct ActualWeatherView: View {
         }
     }
 }
-
-
 
 #Preview {
     ContentView()
