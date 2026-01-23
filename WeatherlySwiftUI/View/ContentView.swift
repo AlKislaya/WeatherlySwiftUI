@@ -26,19 +26,27 @@ struct ContentView: View {
                     DayView(dayOfTheWeek: "WED", imageName: "cloud.sun.fill", temperature: 23)
                 }
                 Spacer()
-                Button {
-                    isNight.toggle()
-                } label: {
-                    Text("Switch to \(isNight ? "Light" : "Dark") Mode")
-                        .font(.system(size: 18, weight: .medium, design: .default))
-                        .foregroundStyle(.black)
-                        .frame(width: 240, height: 60)
-                        .background(Color.white)
-                        .clipShape(.buttonBorder)
-                }
+                ColorSchemeSwitcher(isNight: $isNight)
                 Spacer()
             }
         }
+    }
+}
+
+struct ColorSchemeSwitcher: View {
+    @Binding var isNight: Bool
+    
+    var body: some View {
+        Button {
+            isNight.toggle()
+        } label: {
+            Text("Switch to \(isNight ? "Light" : "Dark") Mode")
+                .font(.system(size: 18, weight: .medium, design: .default))
+                .foregroundStyle(.black)
+        }
+        .frame(width: 240, height: 60)
+        .background(Color.white)
+        .clipShape(.buttonBorder)
     }
 }
 
